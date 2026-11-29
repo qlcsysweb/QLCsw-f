@@ -61,8 +61,8 @@ export default function AdminLayout() {
         <DualClock />
         {/* Plataforma actual y regreso al panel de educación (enlace fuera de /trad, recarga completa). */}
         <div className="platform-switch">
-          <span className="platform-current">Estás en: Panel de Trading cuantitativo</span>
-          <a className="trading-panel-btn" href="/admin">⇄ Panel administrador de Educación financiera</a>
+          <span className="platform-current">{t('adminNav.platformCurrent')}</span>
+          <a className="trading-panel-btn" href="/admin">⇄ {t('adminNav.platformOther')}</a>
         </div>
         <nav>
           <NavLink

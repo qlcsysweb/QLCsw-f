@@ -64,7 +64,7 @@ export const PT = [
           "**Alto risco:** uma parcela limitada destinada a oportunidades com maior volatilidade e possibilidade de perdas."
         ],
         "after": [
-          "O objetivo não é que todas as camadas tenham o mesmo tamanho. O objetivo é que um único investimento de alto risco não possa colocar em perigo toda a estrutura."
+          "O objetivo não é que todas as camadas tenham o mesmo tamanho. O objetivo é que um único investimento não possa colocar em perigo toda a estrutura."
         ]
       },
       {

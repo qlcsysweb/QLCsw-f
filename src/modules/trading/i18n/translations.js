@@ -321,6 +321,8 @@ const es = {
   },
 
   adminNav: {
+    platformCurrent: "Estás en: Panel de Trading cuantitativo",
+    platformOther: "Panel administrador de Educación financiera",
     dashboard: 'Dashboard',
     clients: 'Clientes',
     messages: 'Mensajes',
@@ -2764,6 +2766,8 @@ const en = {
   },
 
   adminNav: {
+    platformCurrent: "You are in: Quantitative trading panel",
+    platformOther: "Financial Education admin panel",
     dashboard: 'Dashboard',
     clients: 'Clients',
     messages: 'Messages',

@@ -44,7 +44,7 @@ const ES = [
           '**Inversiones:** capital destinado al crecimiento y generación de ingresos complementarios.',
           '**Alto riesgo:** una porción limitada destinada a oportunidades con mayor volatilidad y posibilidad de pérdidas.',
         ],
-        after: ['El objetivo no es que todas las capas tengan el mismo tamaño. El objetivo es que una sola inversión de alto riesgo no pueda poner en peligro toda la estructura.'],
+        after: ['El objetivo no es que todas las capas tengan el mismo tamaño. El objetivo es que una sola inversión no pueda poner en peligro toda la estructura.'],
       },
       {
         type: 'lesson',
@@ -329,7 +329,7 @@ const EN = [
           '**Investments:** capital allocated to growth and complementary income.',
           '**High risk:** a limited portion allocated to opportunities with higher volatility and potential losses.',
         ],
-        after: ['The goal is not for every layer to be the same size. The goal is that a single high-risk investment cannot endanger the whole structure.'],
+        after: ['The goal is not for every layer to be the same size. The goal is that a single investment cannot endanger the whole structure.'],
       },
       {
         type: 'lesson',

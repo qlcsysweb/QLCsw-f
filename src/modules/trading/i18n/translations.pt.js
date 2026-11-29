@@ -278,6 +278,8 @@ const pt = {
     "maxDrawdown": "Maximum Drawdown"
   },
   "adminNav": {
+    "platformCurrent": "Você está em: Painel de Trading quantitativo",
+    "platformOther": "Painel administrativo de Educação financeira",
     "dashboard": "Dashboard",
     "clients": "Clientes",
     "messages": "Mensagens",

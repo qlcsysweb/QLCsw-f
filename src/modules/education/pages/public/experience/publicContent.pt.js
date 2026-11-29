@@ -135,7 +135,7 @@ export const PT = [
     "navLabel": "Patrimônio",
     "eyebrow": "Antes de investir",
     "title": "Seu patrimônio é uma estrutura em camadas",
-    "description": "Nem todas as camadas têm o mesmo objetivo nem o mesmo tamanho. O importante é que um único investimento de alto risco não possa colocar em perigo toda a estrutura.",
+    "description": "Nem todas as camadas têm o mesmo objetivo nem o mesmo tamanho. O importante é que um único investimento não possa colocar em perigo toda a estrutura.",
     "secondaryText": "Primeiro proteger, depois construir liquidez e só então investir de acordo com seus objetivos.",
     "items": [
       {

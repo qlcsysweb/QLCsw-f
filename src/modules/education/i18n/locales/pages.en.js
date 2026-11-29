@@ -1812,4 +1812,7 @@ export const PAGES_EN = {
   'Aún no hay mensajes.': 'No messages yet.',
   'Escribe un mensaje…': 'Write a message…',
   'Cargando…': 'Loading…',
+  'Estás en: Panel de Educación financiera': 'You are in: Financial Education panel',
+  'Panel administrador de trading cuantitativo': 'Quantitative trading admin panel',
+  'Abriendo…': 'Opening…',
 };

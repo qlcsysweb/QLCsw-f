@@ -65,7 +65,7 @@ const ES = [
     navLabel: 'Patrimonio',
     eyebrow: 'Antes de invertir',
     title: 'Tu patrimonio es una estructura por capas',
-    description: 'No todas las capas tienen el mismo objetivo ni el mismo tamaño. Lo importante es que una sola inversión de alto riesgo no pueda poner en peligro toda la estructura.',
+    description: 'No todas las capas tienen el mismo objetivo ni el mismo tamaño. Lo importante es que una sola inversión no pueda poner en peligro toda la estructura.',
     secondaryText: 'Primero proteger, después construir liquidez y posteriormente invertir de acuerdo con tus objetivos.',
     items: [
       { title: 'Protección', text: 'Seguros y mecanismos para enfrentar eventos graves.', tag: '01' },
@@ -186,7 +186,7 @@ const EN = [
     navLabel: 'Wealth',
     eyebrow: 'Before investing',
     title: 'Your wealth is a layered structure',
-    description: 'Not every layer has the same goal or the same size. What matters is that a single high-risk investment cannot endanger the whole structure.',
+    description: 'Not every layer has the same goal or the same size. What matters is that a single investment cannot endanger the whole structure.',
     secondaryText: 'First protect, then build liquidity and afterwards invest according to your goals.',
     items: [
       { title: 'Protection', text: 'Insurance and mechanisms to face serious events.', tag: '01' },

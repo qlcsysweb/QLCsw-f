@@ -1827,4 +1827,7 @@ export const PAGES_PT = {
   "Aún no hay mensajes.": "Ainda não há mensagens.",
   "Escribe un mensaje…": "Escreva uma mensagem…",
   "Cargando…": "Carregando…",
+  "Estás en: Panel de Educación financiera": "Você está em: Painel de Educação financeira",
+  "Panel administrador de trading cuantitativo": "Painel administrativo de trading quantitativo",
+  "Abriendo…": "Abrindo…",
 };
