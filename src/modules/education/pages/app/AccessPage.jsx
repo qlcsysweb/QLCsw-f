@@ -165,6 +165,39 @@ function DeleteAccount() {
   );
 }
 
+// Historial de pagos agrupado por día: se muestra el último día con pagos y los demás se eligen por fecha.
+const dayOf = (value) => new Date(value).toLocaleDateString('en-CA');
+function PaymentHistory({ attempts }) {
+  const days = [...new Set(attempts.map((a) => dayOf(a.createdAt)))].sort().reverse();
+  const [day, setDay] = useState('');
+  const current = days.includes(day) ? day : days[0] || '';
+  const rows = attempts.filter((a) => dayOf(a.createdAt) === current);
+  const label = (d) => new Date(`${d}T12:00:00`).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' });
+  return (
+    <Card
+      title={tr('Historial de pagos')}
+      actions={days.length > 1 && (
+        <select className="input month" aria-label={tr('Día')} value={current} onChange={(e) => setDay(e.target.value)}>
+          {days.map((d, i) => <option key={d} value={d}>{i === 0 ? `${label(d)} · ${tr('último')}` : label(d)}</option>)}
+        </select>
+      )}
+    >
+      {current && <p className="small muted">{days.length > 1 ? tr('Pagos del {date}. Elige otra fecha para ver los anteriores ({n} días con pagos).', { date: label(current), n: days.length }) : tr('Pagos del {date}.', { date: label(current) })}</p>}
+      <DataTable
+        rows={rows}
+        empty={tr('Aún no hay intentos de pago.')}
+        columns={[
+            { key: 'createdAt', label: tr('Fecha'), render: (a) => dateTime(a.createdAt) },
+            { key: 'offer', label: tr('Producto'), render: (a) => a.offer?.name },
+            { key: 'amount', label: tr('Monto'), align: 'right', render: (a) => (a.amount === null ? tr('Por definir') : `${priceMoney(a.amount)} ${a.currency}${a.chargedAmount !== null && a.chargedAmount !== undefined && a.chargedCurrency !== a.currency ? ` · ${priceMoney(a.chargedAmount)} ${a.chargedCurrency}` : ''}`) },
+            { key: 'provider', label: tr('Proveedor'), render: (a) => ({ MOCK: tr('Simulado'), PAYPAL: 'PayPal', DLOCALGO: tr('Pago local'), BITGET: tr('Cripto (USDT)'), STP: tr('Transferencia STP'), OXXO_DEPOSITO: 'OXXO' }[a.provider] || tr('Tarjeta')) },
+            { key: 'status', label: tr('Estado'), render: (a) => <Pill variant={a.status === 'APPROVED' ? '' : a.status === 'REJECTED' ? 'bad' : 'warn'}>{tr(PAYMENT_STATUS[a.status])}</Pill> },
+          ]}
+      />
+    </Card>
+  );
+}
+
 export default function AccessPage() {
   const { access, accessInfo, user } = useAuth();
   const { isAdminView } = useWorkspace();
@@ -187,19 +220,7 @@ export default function AccessPage() {
       {isClient && <GiftShop />}
       {isClient && <MyGifts />}
       {isClient && <RedeemCard />}
-      <Card title={tr('Historial de pagos')}>
-        <DataTable
-          rows={attempts.data || []}
-          empty={tr('Aún no hay intentos de pago.')}
-          columns={[
-            { key: 'createdAt', label: tr('Fecha'), render: (a) => dateTime(a.createdAt) },
-            { key: 'offer', label: tr('Producto'), render: (a) => a.offer?.name },
-            { key: 'amount', label: tr('Monto'), align: 'right', render: (a) => (a.amount === null ? tr('Por definir') : `${priceMoney(a.amount)} ${a.currency}${a.chargedAmount !== null && a.chargedAmount !== undefined && a.chargedCurrency !== a.currency ? ` · ${priceMoney(a.chargedAmount)} ${a.chargedCurrency}` : ''}`) },
-            { key: 'provider', label: tr('Proveedor'), render: (a) => ({ MOCK: tr('Simulado'), PAYPAL: 'PayPal', DLOCALGO: tr('Pago local'), BITGET: tr('Cripto (USDT)'), STP: tr('Transferencia STP'), OXXO_DEPOSITO: 'OXXO' }[a.provider] || tr('Tarjeta')) },
-            { key: 'status', label: tr('Estado'), render: (a) => <Pill variant={a.status === 'APPROVED' ? '' : a.status === 'REJECTED' ? 'bad' : 'warn'}>{tr(PAYMENT_STATUS[a.status])}</Pill> },
-          ]}
-        />
-      </Card>
+      <PaymentHistory attempts={attempts.data || []} />
       {isClient && <DataShareCard />}
       {isClient && <ResetPeriod />}
       {isClient && <ResetProfile />}

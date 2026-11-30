@@ -1815,4 +1815,8 @@ export const PAGES_EN = {
   'Estás en: Panel de Educación financiera': 'You are in: Financial Education panel',
   'Panel administrador de trading cuantitativo': 'Quantitative trading admin panel',
   'Abriendo…': 'Opening…',
+  'último': 'latest',
+  'Pagos del {date}. Elige otra fecha para ver los anteriores ({n} días con pagos).': 'Payments on {date}. Pick another date to see earlier ones ({n} days with payments).',
+  'Pagos del {date}.': 'Payments on {date}.',
+  'Día': 'Day',
 };

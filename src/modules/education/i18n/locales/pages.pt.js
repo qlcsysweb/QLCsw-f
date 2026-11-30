@@ -1830,4 +1830,8 @@ export const PAGES_PT = {
   "Estás en: Panel de Educación financiera": "Você está em: Painel de Educação financeira",
   "Panel administrador de trading cuantitativo": "Painel administrativo de trading quantitativo",
   "Abriendo…": "Abrindo…",
+  "último": "último",
+  "Pagos del {date}. Elige otra fecha para ver los anteriores ({n} días con pagos).": "Pagamentos de {date}. Escolha outra data para ver os anteriores ({n} dias com pagamentos).",
+  "Pagos del {date}.": "Pagamentos de {date}.",
+  "Día": "Dia",
 };
